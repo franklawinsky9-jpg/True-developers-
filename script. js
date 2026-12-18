@@ -1,0 +1,95 @@
+const skills = [
+  { name: "Python", level: 80, note: "Data analysis, scripting, automation" },
+  { name: "OpenSCAD", level: 70, note: "Parametric enclosures & scripts" },
+  { name: "FreeCAD", level: 60, note: "Part Design, revolutions & fillets" },
+  { name: "Blender", level: 50, note: "Visualization & mesh assets" },
+  { name: "Rust", level: 40, note: "Memory-safe systems programming" }
+];
+
+const projects = [
+  {
+    title: "Planetary & GNSS Data Pipeline",
+    category: "astro",
+    desc: "Python workflows using functional transforms, formatting, and structured parsing for astronomical and navigation datasets.",
+    tags: ["Python", "Data Processing"]
+  },
+  {
+    title: "Raspberry Pi 5 Parametric Enclosure",
+    category: "cad",
+    desc: "Dimensioned 91 × 62 mm enclosure concepts and mechanical profiles designed for clean manufacturability.",
+    tags: ["OpenSCAD", "FreeCAD", "Hardware"]
+  },
+  {
+    title: "Nairobi Aerosol & PV Efficiency Study",
+    category: "astro",
+    desc: "Capstone-oriented exploration linking atmospheric aerosols, observability, and solar panel performance.",
+    tags: ["Astrophysics", "Modeling"]
+  },
+  {
+    title: "Reproducible GitHub & Live README",
+    category: "systems",
+    desc: "Repository structure with .gitignore conventions, modular folders, and automated workflow updates.",
+    tags: ["GitHub Actions", "Docs"]
+  },
+  {
+    title: "Embedded Telemetry Concept",
+    category: "systems",
+    desc: "Sensor-to-log architecture comparing MicroPython/CircuitPython prototypes with compiled C/C++/Rust targets.",
+    tags: ["Rust", "C/C++", "Telemetry"]
+  },
+  {
+    title: "3D Vessel & Hardware Renders",
+    category: "cad",
+    desc: "Revolved geometry studies and presentation renders for physical prototypes and science communication.",
+    tags: ["Blender", "FreeCAD"]
+  }
+];
+
+const skillsGrid = document.getElementById("skillsGrid");
+skills.forEach((s) => {
+  const el = document.createElement("article");
+  el.className = "card";
+  el.innerHTML = `
+    <div class="skill-top"><span>${s.name}</span><span>${s.level}%</span></div>
+    <div class="bar"><i data-level="${s.level}"></i></div>
+    <p class="muted skill-note">${s.note}</p>
+  `;
+  skillsGrid.appendChild(el);
+});
+
+const projectsGrid = document.getElementById("projectsGrid");
+projects.forEach((p) => {
+  const el = document.createElement("article");
+  el.className = "card project";
+  el.dataset.category = p.category;
+  el.innerHTML = `
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+  `;
+  projectsGrid.appendChild(el);
+});
+
+// Animate skill bars on load
+requestAnimationFrame(() => {
+  document.querySelectorAll(".bar > i").forEach((bar) => {
+    bar.style.width = `${bar.dataset.level}%`;
+  });
+});
+
+// Category filtering
+const buttons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll("#projectsGrid .project");
+
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    buttons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.dataset.filter;
+    cards.forEach((card) => {
+      card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+    });
+  });
+});
+
+document.getElementById("year").textContent = `© ${new Date().getFullYear()} UoN Astrophysics Portfolio`;
