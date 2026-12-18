@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Astrophysics & Engineering</title>
+  <!-- Link to CSS file -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Link to JavaScript file -->
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">ASTRO<span>.CAD</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#focus">Focus</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">University of Nairobi · Astrophysics Undergraduate</span>
+      <h1>Astrophysics, scientific computing, and parametric 3D hardware.</h1>
+      <p>
+        I build data-processing pipelines in Python, systems-level tools in Rust, and
+        custom enclosures or mechanical parts in OpenSCAD, FreeCAD, and Blender—with
+        practical engineering rooted in Nairobi.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">Explore Projects</a>
+        <a class="btn secondary" href="#contact">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills & Proficiency</h2>
+        <span class="muted">Self-assessed baseline</span>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="astro">Astro & Data</button>
+          <button class="filter-btn" data-filter="cad">3D & CAD</button>
+          <button class="filter-btn" data-filter="systems">Systems & Web</button>
+        </div>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="focus">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="card-title">Research & Engineering Focus</h2>
+          <ul class="list">
+            <li><strong>Atmospheric & Solar Effects:</strong> Modeling how aerosol conditions affect photovoltaic efficiency.</li>
+            <li><strong>Observational & Telemetry Workflows:</strong> Parsing datasets, GNSS records, and sensor streams.</li>
+            <li><strong>Concurrent & Low-Level Code:</strong> C, C++, Rust, and Python for reliable execution.</li>
+          </ul>
+        </div>
+        <div class="card" id="contact">
+          <h2 class="card-title">Links & Collaboration</h2>
+          <ul class="list">
+            <li><strong>Location:</strong> Nairobi, Kenya</li>
+            <li><strong>GitHub:</strong> <span id="ghHandle">franklawinsky9-jpg</span></li>
+            <li><strong>Workflow:</strong> Reproducible repos, automated READMEs, and parametric CAD files.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Built with HTML, CSS, and Vanilla JS</span>
+      <span id="year"></span>
+    </div>
+  </footer>
+</body>
+
+</html>
